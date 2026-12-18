@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Valley — a living world of wisdom, culture & invention</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A living valley simulation. Villagers eat, drink, sleep, talk, fall in love and reason about their needs, while a sage on the mountain shares wisdom and the village invents tools, music, art and stories.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud">
+  <div class="chips"><span class="chip" id="c-era">🔥 Age of Embers</span><span class="chip" id="c-season">Spring</span><span class="chip" id="c-wx">☀ dry</span></div>
+  <div class="toasts" id="c-toasts"></div>
+</div>
+
+<div id="p">
+  <h1>Little Valley</h1>
+  <div class="mu">Drag to pan · scroll to zoom · click anyone to hear their mind.</div>
+  <div class="st" id="stats"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="world" class="on">World</button>
+    <button data-tab="village">Village</button>
+    <button data-tab="culture">Culture</button>
+    <button data-tab="sel">Selected</button>
+    <button data-tab="story">Story</button>
+  </nav>
+
+  <section class="tab on" id="tab-world">
+    <h2>Time</h2>
+    <div class="row">
+      <button id="bp">Pause</button><button id="br">Rain</button>
+      <button data-tm=".27">Dawn</button><button data-tm=".5">Noon</button><button data-tm=".8">Dusk</button><button data-tm=".95">Night</button>
+    </div>
+    <div class="mu" style="margin-top:6px">Speed <span id="sv">2x</span></div>
+    <input id="sl" type="range" min=".5" max="8" step=".5" value="2">
+    <div class="row" style="margin-top:5px">
+      <button id="bfl">Flood now</button><button onclick="all('feed')">Feed everyone</button><button onclick="all('love')">Spark romance</button>
+    </div>
+    <h2>Tool <span class="mu" style="font-weight:normal">(click the world)</span></h2>
+    <div class="row" id="tl">
+      <button data-t="select" class="on">Select</button><button data-t="goto">Send selected</button>
+      <button data-t="h">+ Person</button><button data-t="d">+ Deer</button><button data-t="c">+ Chicken</button><button data-t="g">+ Goat</button><button data-t="f">+ Fox</button><button data-t="w">+ Wolf</button>
+      <button data-t="tree">+ Tree</button><button data-t="rock">+ Rock</button><button data-t="bush">+ Berries</button>
+    </div>
+    <div class="tip">Villagers reason about hunger, thirst, rest, friends, love, duty, curiosity and inspiration. Click one to see <i>why</i> they do what they do. Tell them what to do in the <b>Selected</b> tab — try “ponder”, “sing”, “paint”, “seek the sage”, “build”, “mine”. Ideas spread by talking and teaching. The sage on Cloudpeak gives wisdom to those who climb to the cave.</div>
+  </section>
+
+  <section class="tab" id="tab-village">
+    <h2>The Village Plan</h2>
+    <div class="why" id="v-why">—</div>
+    <div id="v-needs"></div>
+    <h2>Stores</h2>
+    <div id="v-store"></div>
+    <h2>Work in hand</h2>
+    <div id="v-work" class="mu">—</div>
+    <h2>Ideas born in the valley</h2>
+    <div id="v-ideas"></div>
+  </section>
+
+  <section class="tab" id="tab-culture">
+    <h2>The Spirit of the Valley</h2>
+    <div id="cu-spirit"></div>
+    <h2>The Sage on Cloudpeak</h2>
+    <div id="cu-sage"></div>
+    <h2>Songs</h2><div id="cu-songs" class="mu">No songs yet. Someone must first dream up music.</div>
+    <h2>Art</h2><div id="cu-art" class="mu">Bare rocks wait for colour.</div>
+    <h2>Tales</h2><div id="cu-tales" class="mu">No tales yet. The valley has no story to tell.</div>
+    <h2>Customs</h2><div id="cu-customs" class="mu">No customs yet.</div>
+  </section>
+
+  <section class="tab" id="tab-sel">
+    <div id="in" class="mu">Nothing selected. Click a villager, the sage, or an animal.</div>
+    <div id="ia" style="display:none">
+      <div class="row"><button onclick="act2('feed')">Feed</button><button onclick="act2('water')">Water</button><button onclick="act2('rest')">Tire out</button><button onclick="act2('love')">Cupid</button><button id="bf">Follow</button></div>
+      <div id="tw" style="display:none;margin-top:7px">
+        <div class="row"><input id="tx" type="text" placeholder="Tell them something…" style="flex:1"><button id="ts">Tell</button></div>
+        <div class="tip" id="t-tip">Try: build, cut wood, mine, fish, hunt, plant, eat, sleep, love, ponder, sing, paint, tell a tale, teach, seek the sage.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-story">
+    <div id="lg"></div>
+  </section>
+</div>
+
+<script src="js/core.js?v=8"></script>
+<script src="js/world.js?v=8"></script>
+<script src="js/culture.js?v=8"></script>
+<script src="js/village.js?v=8"></script>
+<script src="js/mind.js?v=8"></script>
+<script src="js/step.js?v=8"></script>
+<script src="js/render.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+</body>
+</html>
